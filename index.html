@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Pomodoro Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+    
+    <div class="container">
+        <div class="timer-card">
+            <div class="mode-indicator" data-testid="mode-indicator">
+                <span class="mode-text">FOCUS SESSION</span>
+            </div>
+
+            <div class="task-section">
+                <input 
+                    type="text" 
+                    class="task-input" 
+                    data-testid="task-input"
+                    placeholder="What are you working on?"
+                    maxlength="50"
+                >
+            </div>
+
+            <div class="timer-section">
+                <svg class="progress-ring" width="320" height="320">
+                    <defs>
+                        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <circle
+                        class="progress-ring-bg"
+                        cx="160"
+                        cy="160"
+                        r="140"
+                        stroke="rgba(255, 255, 255, 0.05)"
+                        stroke-width="8"
+                        fill="none"
+                    />
+                    <circle
+                        class="progress-ring-circle"
+                        cx="160"
+                        cy="160"
+                        r="140"
+                        stroke="var(--accent)"
+                        stroke-width="8"
+                        fill="none"
+                        filter="url(#glow)"
+                        stroke-linecap="round"
+                    />
+                </svg>
+                <div class="timer-display" data-testid="timer-display">
+                    <span class="timer-text">25:00</span>
+                </div>
+            </div>
+
+            <div class="session-counter" data-testid="session-counter">
+                <div class="session-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <div class="session-label">Sessions Completed</div>
+            </div>
+
+            <div class="controls">
+                <button class="btn" id="start-btn" data-testid="start-button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    START
+                </button>
+                <button class="btn" id="pause-btn" data-testid="pause-button" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                    PAUSE
+                </button>
+                <button class="btn" id="reset-btn" data-testid="reset-button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="1 4 1 10 7 10"></polyline>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                    </svg>
+                    RESET
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
